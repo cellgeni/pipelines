@@ -282,23 +282,30 @@ function journeySvg() {
   return h;
 }
 
-/* ───────────── The operation motif (§11): a cell redrawn around its transcripts ─────────────
-   The old boundary (muted, dashed) misses some of the cell's transcripts; the new one (accent) wraps them all. */
-const MOTIF_DOTS = [[15, 17], [20, 13], [25, 16], [13, 23], [19, 21], [26, 23], [16, 29], [22, 28], [28, 30], [21, 34]];
-const MOTIF_NEW = "M20 7.5 C28 7.5 33.5 14 33 22 C32.5 30.5 27.5 37.5 20.5 37.5 C13 37.5 8 31 8 23 C8 14.5 12.5 7.5 20 7.5 Z";
+/* ───────────── The operation motif (§11): tissue cut into cells, one of them redrawn ─────────────
+   Packed neighbour cells (grey, with their transcripts) round one cell drawn in the accent around its own
+   transcripts: segmentation in context. One list of shapes in the glyph's 40 × 44 box draws both sizes. */
+const motifEll = (cx, cy, rx, ry) => { const a = rx * .5523, b = ry * .5523;
+  return `M${cx} ${cy - ry} C${cx + a} ${cy - ry} ${cx + rx} ${cy - b} ${cx + rx} ${cy} C${cx + rx} ${cy + b} ${cx + a} ${cy + ry} ${cx} ${cy + ry} ` +
+         `C${cx - a} ${cy + ry} ${cx - rx} ${cy + b} ${cx - rx} ${cy} C${cx - rx} ${cy - b} ${cx - a} ${cy - ry} ${cx} ${cy - ry} Z`; };
+const MOTIF_NEIGHBOURS = [[8.5, 10, 7.5, 6.5], [31, 9.5, 7, 6.3], [33.5, 27, 5, 7.3], [21, 38.5, 8, 5], [6, 27.5, 5.5, 7.5]].map(e => motifEll(...e));
+const MOTIF_CELL = "M20.5 13.5 C26.5 13.2 29.5 17.5 29 23 C28.6 28.5 25 31.5 20 31.2 C14.5 31 11.5 27 12 22 C12.4 17 15 13.7 20.5 13.5 Z";
+const MOTIF_GREY = [[6, 8.5], [10, 6.5], [31, 7], [35, 10], [35, 25], [34.5, 30], [18.5, 40.5], [24.5, 40], [4.5, 25], [5.5, 31]];
+const MOTIF_DOTS = [[17, 18], [22.5, 17], [25.5, 21.5], [19.5, 22.5], [16, 26], [22, 27]];
 function motifGlyph() {
   return `<svg class="motif" viewBox="0 0 40 44" aria-hidden="true">
-    <path class="mg-new" d="${MOTIF_NEW}"/>
-    <rect class="mg-old" x="10.5" y="12" width="15" height="15" rx="3"/>
-    ${MOTIF_DOTS.map(([x, y]) => `<circle class="mg-pass" cx="${x}" cy="${y}" r="1.9"/>`).join("")}</svg>`;
+    ${MOTIF_NEIGHBOURS.map(d => `<path class="mg-op" d="${d}"/>`).join("")}<path class="mg-new" d="${MOTIF_CELL}"/>
+    ${MOTIF_GREY.map(([x, y]) => `<circle class="mg-in" cx="${x}" cy="${y}" r="1.3"/>`).join("")}
+    ${MOTIF_DOTS.map(([x, y]) => `<circle class="mg-pass" cx="${x}" cy="${y}" r="1.6"/>`).join("")}</svg>`;
 }
 function motifMark() {                             // the same, large and refined-flat beside the hero (glyph × 6.4); builds once
   const P = "mot", S = 6.4, X = x => 32 + x * S, Y = y => 6 + y * S, k = kitX(P);
-  const big = MOTIF_NEW.replace(/(\d+(\.\d+)?) (\d+(\.\d+)?)/g, (_, a, __, b) => `${f1(X(+a))} ${f1(Y(+b))}`);
+  const big = d => d.replace(/(-?\d+(\.\d+)?) (-?\d+(\.\d+)?)/g, (_, a, __, b) => `${f1(X(+a))} ${f1(Y(+b))}`);
+  const lifted = (d, paint) => `<path d="${big(d)}" transform="translate(2 4)" style="fill:var(--ill-shade);opacity:var(--ill-shade-o)" filter="url(#${P}-lift)"/><path d="${big(d)}" ${paint}/>`;
+  const dot = (pts, r, paint) => pts.map(([x, y]) => `<circle cx="${f1(X(x))}" cy="${f1(Y(y))}" r="${f1(r * 4.7)}" ${paint}/>`).join("");
   return `<svg class="motif-mark" viewBox="0 0 320 290" aria-hidden="true">${k.defs}
-    <g class="ap" style="animation-delay:.05s"><rect x="${X(10.5)}" y="${Y(12)}" width="${15 * S}" height="${15 * S}" rx="16" fill="none" style="stroke:var(--muted)" stroke-width="2.4" stroke-dasharray="9 7"/></g>
-    <g class="ap" style="animation-delay:.3s">${MOTIF_DOTS.map(([x, y]) => `<circle cx="${f1(X(x))}" cy="${f1(Y(y))}" r="9" fill="${k.url("dot")}"/>`).join("")}</g>
-    <g class="ap" style="animation-delay:.7s"><path d="${big}" transform="translate(2 4)" style="fill:var(--ill-shade);opacity:var(--ill-shade-o)" filter="url(#${P}-lift)"/>
-      <path d="${big}" fill="${k.url("panelA")}" fill-opacity=".55" style="stroke:var(--accent)" stroke-width="3"/></g>
-    <g class="ap" style="animation-delay:.9s">${MOTIF_DOTS.map(([x, y]) => `<circle cx="${f1(X(x))}" cy="${f1(Y(y))}" r="9" fill="${k.url("dot")}"/>`).join("")}</g></svg>`;
+    <g class="ap" style="animation-delay:.05s">${MOTIF_NEIGHBOURS.map(d => lifted(d, `fill="${k.url("panel")}" style="stroke:var(--line-2)" stroke-width="2.6"`)).join("")}
+      ${dot(MOTIF_GREY, 1.3, `style="fill:color-mix(in srgb, var(--ink-2) 45%, var(--surface))"`)}</g>
+    <g class="ap" style="animation-delay:.45s">${lifted(MOTIF_CELL, `fill="${k.url("panelA")}" style="stroke:var(--accent)" stroke-width="3" stroke-linejoin="round"`)}</g>
+    <g class="ap" style="animation-delay:.75s">${dot(MOTIF_DOTS, 1.6, `fill="${k.url("dot")}"`)}</g></svg>`;
 }
