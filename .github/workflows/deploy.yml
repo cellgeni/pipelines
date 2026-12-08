@@ -37,14 +37,14 @@ jobs:
       contents: read
       pull-requests: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main
           submodules: true
           fetch-depth: 0              # to find where each pull request branched from main
           persist-credentials: false
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
 
@@ -77,11 +77,11 @@ jobs:
         run: |                                    # deploy, so the last closed one's preview goes
           [ -n "$(ls -A _site)" ] || printf '<!doctype html><title>Not found</title><p>Nothing here yet.</p>\n' > _site/404.html
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: previews
           path: prs.tsv
@@ -100,7 +100,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
   comment:
     # one comment per pull request, edited in place on later runs (an edit sends no notification)
@@ -110,7 +110,7 @@ jobs:
       pull-requests: write
       issues: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: previews
 

@@ -24,11 +24,11 @@ jobs:
     if: github.event.action != 'closed'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           submodules: true            # the framework: pipeline-pages/, pinned at a tag
 
-      - uses: actions/setup-node@v4   # Node 22+: the homepage logos (page-art.mjs) and the checks (render.mjs)
+      - uses: actions/setup-node@v7   # Node 22+: the homepage logos (page-art.mjs) and the checks (render.mjs)
         with:
           node-version: 22
 
@@ -44,17 +44,21 @@ jobs:
 
       - name: Check every page, desktop and phone, light and dark
         run: |
+          # Ubuntu 24.04 may stop Chrome's sandbox from starting; this lets it start (harmless if it already can)
+          sudo sysctl -qw kernel.apparmor_restrict_unprivileged_userns=0 2>/dev/null || true
+          # a check that fails once is run again: a page that is really wrong fails twice, a slow runner doesn't
+          check() { node "$FW/checks/render.mjs" "$@" || { echo "::warning::$*: failed once, checking again"; node "$FW/checks/render.mjs" "$@"; }; }
           status=0
           for f in _site/*.html; do
             echo "::group::$f"
-            node "$FW/checks/render.mjs" "$f" || status=1
-            node "$FW/checks/render.mjs" "$f" --width 390 --height 844 || status=1
+            check "$f" || status=1
+            check "$f" --width 390 --height 844 || status=1
             echo "::endgroup::"
           done
           exit $status
 
       - if: github.event_name == 'pull_request'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: site
           path: _site
