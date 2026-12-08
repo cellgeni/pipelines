@@ -1,6 +1,6 @@
 # nf-xenium page
 
-## 2026-12-08 · describes nf-xenium 1.0.0, branch main (7b6859c) · framework 1.0.0
+## 2026-12-09 · describes nf-xenium 1.0.0, branch main (7b6859c) · framework 1.0.0
 
 - **New page.** Nine steps on the vertical map: mirror, register H&E (PALOM), QC before, resegment (cells and
   nuclei as two parts of one step), draw outlines, import into Xenium Ranger, QC after, map cell types (Tangram,
