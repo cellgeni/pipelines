@@ -22,7 +22,7 @@ The guides are built with the **pipeline-pages** skill and its framework. Both l
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). In short:
 1. Clone with `--recursive`.
-2. Open Claude Code here and ask: *Make a docs page for ~/path/to/my-pipeline*.
+2. Open Claude Code, or another AI coding agent, here and ask: *Make a docs page for ~/path/to/my-pipeline*.
 3. Review the pull request it opens.
 
 ## Build and look

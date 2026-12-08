@@ -12,20 +12,26 @@ cd pipelines
 
 If you cloned without `--recursive`: `git submodule update --init`.
 
-Open Claude Code in this folder. The first time, it offers the **pipeline-pages** plugin from `pipeline-pages/`
-(this repository's `.claude/settings.json`): accept it. The skill then matches the framework the site builds
-with. If it isn't offered, run these two commands in Claude Code:
+Open your AI coding agent in this folder. `AGENTS.md` (read by Claude Code through `CLAUDE.md`) points it at the
+skill pinned here, `pipeline-pages/skills/pipeline-pages/SKILL.md`, so the skill matches the framework the site
+builds with.
+
+**In Claude Code,** the first time, it offers the **pipeline-pages** plugin from `pipeline-pages/` (this
+repository's `.claude/settings.json`): accept it. If it isn't offered, run these two commands in Claude Code:
 
 ```
 /plugin marketplace add ./pipeline-pages
 /plugin install pipeline-pages@cellgeni
 ```
 
+**In another agent** that reads Agent Skills, add the skill from `pipeline-pages/skills/pipeline-pages/`, or just
+ask; the agent finds it through `AGENTS.md`.
+
 You also need Python 3.8+, Node 22+ and Chrome for the checks, and the GitHub CLI (`gh`) for the pull request.
 
 ## A new guide
 
-Ask Claude: *Make a docs page for ~/path/to/my-pipeline* (a local clone of the pipeline's repository). The
+Ask the agent: *Make a docs page for ~/path/to/my-pipeline* (a local clone of the pipeline's repository). The
 skill sees `site.json` and works in CellGenIT mode:
 
 1. **A branch,** `guide/<pipeline>`, from an up-to-date `main`.
@@ -46,7 +52,7 @@ Look at the page in your browser at every round: `python3 -m http.server 8766 -d
 
 ## Updating a guide
 
-The same: ask Claude to update `pages/<pipeline>/` for the pipeline's new version, or for what you want
+The same: ask the agent to update `pages/<pipeline>/` for the pipeline's new version, or for what you want
 changed. It works on a branch, adds a dated entry to the page's `CHANGELOG.md` and updates `describes` in
 `page.json`.
 
@@ -57,7 +63,7 @@ changed. It works on a branch, adds a dated entry to the page's `CHANGELOG.md` a
   down once the pull request closes. Anyone with the link can open it, so it suits colleagues who review without
   checking anything out. A pull request from a fork gets no preview: download the `site` artifact from its checks
   instead.
-- **Merging:** someone other than the author reviews and merges. Claude never merges.
+- **Merging:** someone other than the author reviews and merges. The agent never merges.
 - **Publishing:** a guide is published once its `page.json` says `"public": true`, which is a separate, deliberate
   change. On the next push to `main` it appears on <https://cellgeni.github.io/pipelines/> and gets a homepage
   card.
