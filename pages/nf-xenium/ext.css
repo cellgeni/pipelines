@@ -1,0 +1,3 @@
+/* nf-xenium: the operation motif (a cell redrawn around its transcripts: the old boundary misses some, the new one wraps them all) */
+.motif .mg-new { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.4; }
+.motif .mg-old { fill: none; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 1.6; }
