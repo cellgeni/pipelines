@@ -1,0 +1,3 @@
+[submodule "pipeline-pages"]
+	path = pipeline-pages
+	url = https://github.com/cellgeni/pipeline-pages.git

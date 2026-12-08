@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "cellgeni": {
+      "source": {
+        "source": "directory",
+        "path": "./pipeline-pages"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "pipeline-pages@cellgeni": true
+  }
+}

@@ -1,0 +1,77 @@
+# Build every page, check it in headless Chrome, and publish the public ones on GitHub Pages.
+# Settings → Pages → Source: GitHub Actions. Nothing built is committed; dist/ is only for local previews.
+#   push to main:   the public pages and a homepage listing only them → checked → deployed
+#   pull request:   every page, public or not → checked; nothing deployed; the built site as the `site` artifact
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true            # the framework: pipeline-pages/, pinned at a tag
+
+      - uses: actions/setup-node@v4   # Node 22+: the homepage logos (page-art.mjs) and the checks (render.mjs)
+        with:
+          node-version: 22
+
+      - name: Build
+        run: |
+          FW=pipeline-pages/framework
+          echo "FW=$FW" >> "$GITHUB_ENV"
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            python3 "$FW/build.py" --site . -o _site
+          else
+            python3 "$FW/build.py" --site . --public -o _site            # also fails on a link to a page that isn't public
+          fi
+
+      - name: Check every page, desktop and phone, light and dark
+        run: |
+          status=0
+          for f in _site/*.html; do
+            echo "::group::$f"
+            node "$FW/checks/render.mjs" "$f" || status=1
+            node "$FW/checks/render.mjs" "$f" --width 390 --height 844 || status=1
+            echo "::endgroup::"
+          done
+          exit $status
+
+      - if: github.event_name == 'pull_request'     # the built site, for the reviewer to preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: _site
+          retention-days: 14
+
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

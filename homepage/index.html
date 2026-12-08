@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CellGenIT pipelines</title>
+<meta name="description" content="Step-by-step visual guides to the Cellular Genomics Informatics Nextflow pipelines.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* build.py fills the slot below with the core's colour tokens (core.css), so the homepage and the pages share one
+   palette, then each pipeline's colours and the styles of its drawings. Open dist/index.html, not this template. */
+/*@HOME_CSS@*/
+:root { --shadow-hi: 0 2px 4px rgba(40,32,20,.06), 0 10px 28px rgba(40,32,20,.09); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --shadow-hi: 0 2px 6px rgba(0,0,0,.4), 0 10px 28px rgba(0,0,0,.35); } }
+:root[data-theme="dark"] { --shadow-hi: 0 2px 6px rgba(0,0,0,.4), 0 10px 28px rgba(0,0,0,.35); }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 var(--sans); }
+.page { max-width: 1180px; margin: 0 auto; padding: 0 40px 64px; }
+a { color: var(--accent); }
+code { font: 12.5px var(--mono); background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+/* header */
+.top { display: flex; justify-content: space-between; align-items: center; padding: 22px 0 6px; gap: 16px; }
+.brand { font-weight: 600; font-size: 14px; color: var(--ink-2); display: flex; align-items: center; gap: 10px; }
+.brand svg { width: 28px; height: 28px; }
+.brand rect { fill: var(--accent); }
+.links { display: flex; gap: 8px; align-items: center; }
+.hl { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 13px 0 11px; border: 1px solid var(--line-2);
+      border-radius: 999px; background: var(--surface); color: var(--ink-2); font: 600 13px var(--sans); text-decoration: none; cursor: pointer; transition: border-color .2s, color .2s; }
+.hl:hover { border-color: var(--accent); color: var(--accent); }
+.hl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hl.icon { width: 34px; padding: 0; justify-content: center; }
+.hl svg { width: 16px; height: 16px; flex: none; }
+.hl svg path:not([fill]) { fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linejoin: round; stroke-linecap: round; }
+
+/* hero */
+.hero { padding: 42px 0 30px; max-width: 760px; }
+h1 { font: 500 56px/1.05 var(--serif); margin: 10px 0 14px; letter-spacing: -.01em; }
+.lede { font-size: 17px; color: var(--ink-2); margin: 0; }
+
+/* how they fit together: a collapsible map under the cards */
+.flow { margin: 26px 0 0; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
+.flow > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-radius: 18px; }
+.flow > summary::-webkit-details-marker { display: none; }
+.flow > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fl-ic { flex: none; width: 44px; height: 44px; border-radius: 12px; background: var(--surface-2); display: grid; place-items: center; }
+.fl-ic svg { width: 32px; height: 32px; }
+.fl-ic .w { fill: none; stroke: color-mix(in srgb, var(--muted) 70%, var(--surface)); stroke-width: 1.3; stroke-linecap: round; }
+.fl-ic .f { fill: var(--gold-soft); stroke: var(--gold); stroke-width: 1.3; stroke-linejoin: round; }
+.fl-ic .p { fill: var(--accent); }
+.fl-hd { flex: 1; min-width: 0; }
+.fl-hd h2 { font: 500 21px/1.2 var(--serif); margin: 0; }
+.fl-hd p { margin: 2px 0 0; font-size: 13.5px; color: var(--muted); }
+.draft { font: 600 11px var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line-2); border-radius: 999px; padding: 2px 8px; vertical-align: 3px; margin-left: 6px; }
+.fl-more { flex: none; font: 600 13px var(--sans); color: var(--accent); display: inline-flex; align-items: center; gap: 6px; }
+.fl-more::before { content: "Show the map"; }
+.flow[open] .fl-more::before { content: "Hide"; }
+.fl-more svg { width: 14px; height: 14px; transition: transform .2s; }
+.fl-more path { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.flow[open] .fl-more svg { transform: rotate(180deg); }
+.flow > summary:hover .fl-more { text-decoration: underline; }
+.fl-body { padding: 0 24px 18px; border-top: 1px solid var(--line); }
+.fl-body > p { margin: 14px 0 10px; color: var(--ink-2); font-size: 14px; max-width: 760px; }
+.flow-wrap { overflow-x: auto; }
+.flow svg#flowMap { display: block; width: 100%; height: auto; min-width: 760px; }
+.fl-wire { fill: none; stroke: var(--line-2); stroke-width: 1.6; }
+.fl-wire.dash { stroke-dasharray: 5 4; }
+.fl-lab { font: 500 11.5px var(--sans); fill: var(--muted); }
+.fl-file { fill: var(--gold-soft); stroke: var(--gold); stroke-width: 1.2; }
+.fl-ext { fill: var(--surface-2); stroke: var(--line-2); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.fl-t { font: 600 13.5px var(--sans); fill: var(--ink); }
+.fl-s { font: 12px var(--sans); fill: var(--muted); }
+.fl-node .bg { fill: var(--surface); stroke: var(--line-2); stroke-width: 1.2; transition: stroke .2s; }
+.fl-node .bar { fill: var(--accent); }
+.fl-node .soft { fill: var(--accent-soft); }
+.fl-node:hover .bg, .fl-node:focus-visible .bg { stroke: var(--accent); stroke-width: 1.8; }
+.fl-node:focus-visible { outline: none; }
+.fl-node .fl-t { fill: var(--ink); }
+.fl-node .fl-s { fill: var(--accent); }
+.fl-node.off .bg, .fl-node.off:hover .bg { fill: none; stroke: var(--line-2); stroke-width: 1.2; stroke-dasharray: 5 4; }   /* not published yet */
+.fl-node.off .fl-t { fill: var(--ink-2); }
+.fl-node.off .fl-s { fill: var(--muted); }
+
+/* cards: two across, the logo tile on the left, the pipeline's colour down the edge */
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.card { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow);
+        display: grid; grid-template-columns: 96px minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; gap: 4px 20px; padding: 22px 24px 18px;
+        transition: box-shadow .25s, border-color .25s, transform .25s; }
+.card::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; border-radius: 18px 0 0 18px; background: var(--accent); opacity: .85; }
+.card:hover { box-shadow: var(--shadow-hi); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); transform: translateY(-2px); }
+.card:focus-within { border-color: var(--accent); }
+.glyph { grid-row: 1 / span 3; width: 96px; height: 96px; border-radius: 16px; background: var(--accent-soft); display: grid; place-items: center; }
+.glyph svg { width: auto; height: 64px; max-width: 64px; overflow: visible; }
+.card .eyebrow { font-size: 11px; }
+.card h2 { font: 500 30px/1.1 var(--serif); margin: 2px 0 6px; }
+.card h2 a { color: var(--ink); text-decoration: none; }
+.card h2 a::after { content: ""; position: absolute; inset: 0; border-radius: 18px; }   /* whole card clickable */
+.card h2 a:focus-visible { outline: none; }
+.card .sub { margin: 0; color: var(--ink-2); font-size: 14.5px; }
+.foot { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
+.acts { display: flex; gap: 10px; align-items: center; position: relative; z-index: 1; }
+.go { font: 600 13px var(--sans); color: var(--accent); text-decoration: none; display: inline-flex; gap: 6px; align-items: center; }
+.go span { transition: transform .2s; }
+.card:hover .go span { transform: translateX(3px); }
+.card .hl { height: 30px; }
+.card .hl.icon { width: 30px; }
+
+/* write a guide: a slim strip under the cards */
+.guide { grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; padding: 14px 18px; border: 1.5px dashed var(--line-2); border-radius: 18px; }
+.guide .gi { flex: none; width: 44px; height: 44px; border-radius: 12px; background: var(--surface-2); display: grid; place-items: center; }
+.guide .gi svg { width: 32px; height: 32px; }
+.guide h2 { font: 500 19px/1.2 var(--serif); margin: 0; }
+.guide p { margin: 2px 0 0; font-size: 13.5px; color: var(--ink-2); }
+.guide p a { color: var(--ink); text-underline-offset: 2px; }
+.guide > div { flex: 1; min-width: 0; }
+.guide .g-acts { flex: none; display: flex; align-items: center; gap: 16px; }
+.pill { font: 600 13px var(--sans); color: var(--ink); text-decoration: none; display: inline-flex; gap: 6px; align-items: center;
+  padding: 8px 15px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--surface); box-shadow: var(--shadow); transition: border-color .15s; }
+.pill:hover, .pill:focus-visible { border-color: var(--ink-2); }
+.pill span, .guide .go span { transition: transform .2s; }
+.pill:hover span { transform: translateX(3px); }
+.g-ln { fill: none; stroke: color-mix(in srgb, var(--muted) 75%, var(--surface)); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* how to read */
+.how { margin-top: 56px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); overflow: hidden; }
+.how > div { padding: 18px 22px; }
+.how > div + div { border-left: 1px solid var(--line); }
+.how h3 { font: 500 21px/1.2 var(--serif); margin: 4px 0 6px; }
+.how p { margin: 0; color: var(--ink-2); font-size: 14px; }
+@media (max-width: 1000px) { .how { grid-template-columns: repeat(2, minmax(0, 1fr)); } .how > div:nth-child(3) { border-left: 0; } .how > div:nth-child(n+3) { border-top: 1px solid var(--line); } }
+@media (max-width: 600px) { .how { grid-template-columns: minmax(0, 1fr); } .how > div + div { border-left: 0; border-top: 1px solid var(--line); } }
+
+footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+.card, .guide { animation: rise .45s ease both; }
+.card:nth-child(2) { animation-delay: .06s; } .card:nth-child(3) { animation-delay: .12s; } .card:nth-child(4) { animation-delay: .18s; } .grid > :nth-child(n+5) { animation-delay: .24s; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) {
+  .page { padding: 0 16px 48px; }
+  h1 { font-size: 40px; }
+  .flow > summary { padding: 12px 14px; gap: 12px; }
+  .fl-hd p, .fl-more::before { display: none; }
+  .fl-body { padding: 0 14px 14px; }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .card { grid-template-columns: 64px minmax(0, 1fr); grid-template-rows: none; padding: 18px 16px 14px; gap: 2px 14px; }
+  .glyph { width: 64px; height: 64px; border-radius: 12px; grid-row: 1 / span 2; }
+  .glyph svg { height: 44px; max-width: 44px; }
+  .card .sub { grid-column: 1 / -1; margin-top: 6px; }
+  .card h2 { font-size: 25px; }
+  .guide { flex-wrap: wrap; align-items: flex-start; }
+  .guide > div { flex: 1 1 calc(100% - 60px); }
+  .guide .g-acts { flex: 1 1 calc(100% - 60px); margin-left: 60px; flex-wrap: wrap; gap: 10px 16px; }
+  .hl span { display: none; } .hl { width: 34px; padding: 0; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="top">
+    <div class="brand"><svg viewBox="0 0 28 28" aria-hidden="true" id="brandMark"></svg>CellGenIT pipelines</div>
+    <nav class="links" aria-label="Links">
+      <a class="hl icon" href="https://github.com/cellgeni" title="cellgeni on GitHub" aria-label="cellgeni on GitHub">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <button class="hl icon" id="theme" type="button" aria-label="Switch to dark theme" title="Switch to dark theme"></button>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div class="eyebrow">Cellular Genomics Informatics · Wellcome Sanger Institute</div>
+    <h1>Our pipelines, step by step</h1>
+    <p class="lede">Each guide is one page: a map of every step, a short animated tour through them, what each
+      output holds, and a command builder. Pick a pipeline to start.</p>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <details class="flow" id="flow">
+    <summary>
+      <span class="fl-ic" aria-hidden="true"><svg viewBox="0 0 32 32" id="flowIcon"></svg></span>
+      <span class="fl-hd"><h2>How the pipelines fit together<span class="draft">Draft</span></h2>
+        <p>Where each one starts, from your data, and what comes before it.</p></span>
+      <span class="fl-more"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5 L7 9 L11 5"/></svg></span>
+    </summary>
+    <div class="fl-body">
+      <p>Alignment comes first and is not one of these pipelines. Click a pipeline to open its guide.</p>
+      <div class="flow-wrap"><svg id="flowMap" viewBox="0 0 1100 300" role="group" aria-label="How the pipelines fit together"></svg></div>
+    </div>
+  </details>
+
+  <div class="how">
+    <div><div class="eyebrow">01 · Map</div><h3>Every step, top to bottom</h3><p>From the inputs to the results, every step numbered in order. Stacked boxes run once per sample, in parallel.</p></div>
+    <div><div class="eyebrow">02 · Tour</div><h3>One step at a time</h3><p>Click a box or use <b>Back</b> / <b>Next</b>. Each step shows its tool, what it reads and writes, and why it is there.</p></div>
+    <div><div class="eyebrow">03 · What you get</div><h3>Every output, opened</h3><p>Pick a file to see what it holds: its columns, keys and a few example rows, and the step that makes it.</p></div>
+    <div><div class="eyebrow">04 · Run it</div><h3>Build your command</h3><p>Pick where to start, tick the options you need, and copy a ready <code>nextflow run</code> line.</p></div>
+  </div>
+
+  <footer>
+    <span>CellGenIT pipelines · Cellular Genomics Informatics, Wellcome Sanger Institute</span>
+    <span>Draft homepage · links to be finalised</span>
+  </footer>
+</div>
+
+<script>
+/* ────────────────────────────────────────────────────────────
+   One card per pipeline page. build.py --site fills PIPELINES from each page: page.json (name, area, kind, summary,
+   repo, colours), its logo (motifGlyph() in scenes.js) and the date of its latest CHANGELOG entry. ORDER sets the
+   order; a page not listed comes after, by name. FLOW places the pipelines on the "how they fit together" map.
+   ──────────────────────────────────────────────────────────── */
+const ORDER = ["nf-scautoqc", "nf-autoannotate", "nf-larry", "nf-demultiplex-matfet"];
+const PIPELINES = /*@PIPELINES@*/[].sort((a, b) => ((ORDER.indexOf(a.id) + 1) || 999) - ((ORDER.indexOf(b.id) + 1) || 999) || a.name.localeCompare(b.name));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const GH = document.querySelector('.top a.hl.icon svg').outerHTML;
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const day = d => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ""); return m ? `${+m[3]} ${MONTHS[+m[2] - 1]} ${m[1]}` : ""; };
+
+document.getElementById("brandMark").innerHTML = PIPELINES.slice(0, 4).map((p, i) =>
+  `<rect class="${p.cls}" x="${2 + (i % 2) * 14}" y="${2 + Math.floor(i / 2) * 14}" width="10" height="10" rx="3"/>`).join("");
+
+/* the map section's icon: one input file branching to the pipelines, each a bar in its own colour */
+(() => {
+  const ps = PIPELINES.slice(0, 4), n = ps.length, gap = 7.4, y0 = 16 - (n - 1) * gap / 2;
+  document.getElementById("flowIcon").innerHTML =
+    `<path class="f" d="M3 10.5 H8.5 L11 13 V21.5 H3 Z"/>` +
+    ps.map((p, i) => { const y = y0 + i * gap; return `<path class="w" d="M11 16 C15.5 16 15.5 ${y} 19.5 ${y}"/>`; }).join("") +
+    ps.map((p, i) => `<rect class="p ${p.cls}" x="19.5" y="${y0 + i * gap - 2.4}" width="10" height="4.8" rx="2.4"/>`).join("");
+})();
+
+/* ───────────── How they fit together (a draft) ─────────────
+   Inputs on the left, alignment (not one of these pipelines) in the middle, the pipelines on the right, each a
+   link to its guide. The links say what each pipeline reads, from its own sample sheet and inputs. */
+const FLOW = {
+  files: [{id: "gex", x: 0, y: 40, t: "10x libraries", s: "gene-expression reads"},
+          {id: "larryReads", x: 0, y: 224, t: "LARRY barcode reads", s: "from the same cells"}],
+  ext: {x: 236, y: 30, w: 210, h: 92, t: "STARsolo or Cell Ranger", s: ["then CellBender, where used", "not one of these pipelines"]},
+  nodes: {"nf-scautoqc": [590, 22], "nf-autoannotate": [876, 22], "nf-demultiplex-matfet": [590, 122], "nf-larry": [590, 222]},
+  W: 224, H: 60,
+  wires: [{d: "M200 68 H236"},
+          {d: "M446 52 H590", lab: "STARsolo + CellBender", lx: 454, ly: 44},
+          {d: "M446 86 C522 86 522 152 590 152", lab: "BAMs and matrices", lx: 454, ly: 78},
+          {d: "M446 108 C488 108 488 240 590 240", lab: "GEX matrices", lx: 496, ly: 204},
+          {d: "M200 264 H590", lab: "LARRY reads", lx: 380, ly: 258},
+          {d: "M814 52 H876", lab: "often next", lx: 845, ly: 42, mid: true, dash: true}],
+  note: {x: 876, y: 100, t: "or any AnnData, one per sample"},
+};
+(() => {
+  const svg = document.getElementById("flowMap"), F = FLOW, byId = Object.fromEntries(PIPELINES.map(p => [p.id, p]));
+  let h = `<defs><marker id="flArr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="var(--line-2)"/></marker></defs>`;
+  F.wires.forEach(w => h += `<path class="fl-wire ${w.dash ? "dash" : ""}" d="${w.d}" marker-end="url(#flArr)"/>` + (w.lab ? `<text class="fl-lab" x="${w.lx}" y="${w.ly}"${w.mid ? ' text-anchor="middle"' : ""}>${esc(w.lab)}</text>` : ""));
+  F.files.forEach(f => h += `<path class="fl-file" d="M${f.x + 8} ${f.y} H${f.x + 186} L${f.x + 200} ${f.y + 14} V${f.y + 48} Q${f.x + 200} ${f.y + 56} ${f.x + 192} ${f.y + 56} H${f.x + 8} Q${f.x} ${f.y + 56} ${f.x} ${f.y + 48} V${f.y + 8} Q${f.x} ${f.y} ${f.x + 8} ${f.y} Z"/>
+    <text class="fl-t" x="${f.x + 14}" y="${f.y + 24}">${esc(f.t)}</text><text class="fl-s" x="${f.x + 14}" y="${f.y + 42}">${esc(f.s)}</text>`);
+  const E = F.ext;
+  h += `<rect class="fl-ext" x="${E.x}" y="${E.y}" width="${E.w}" height="${E.h}" rx="12"/><text class="fl-t" x="${E.x + 16}" y="${E.y + 30}">${esc(E.t)}</text>` +
+       E.s.map((s, i) => `<text class="fl-s" x="${E.x + 16}" y="${E.y + 52 + i * 18}">${esc(s)}</text>`).join("");
+  Object.entries(F.nodes).forEach(([id, [x, y]]) => {
+    const p = byId[id];
+    if (!p) {                                       // a pipeline whose guide isn't published: the map keeps its place
+      h += `<g class="fl-node off"><rect class="bg" x="${x}" y="${y}" width="${F.W}" height="${F.H}" rx="12"/>
+        <text class="fl-t" x="${x + 16}" y="${y + 26}">${esc(id)}</text><text class="fl-s" x="${x + 16}" y="${y + 44}">guide to come</text></g>`;
+      return;
+    }
+    const logo = p.glyph.replace('<svg class="motif"', `<svg class="motif" x="${x + 14}" y="${y + 12}" width="32" height="36"`);
+    h += `<a class="fl-node ${p.cls}" href="${esc(p.page)}" aria-label="${esc(p.name)}: open its guide">
+      <rect class="bg" x="${x}" y="${y}" width="${F.W}" height="${F.H}" rx="12"/><rect class="bar" x="${x}" y="${y + 10}" width="4" height="${F.H - 20}" rx="2"/>
+      <rect class="soft" x="${x + 10}" y="${y + 8}" width="40" height="${F.H - 16}" rx="9"/>${logo}
+      <text class="fl-t" x="${x + 62}" y="${y + 26}">${esc(p.name)}</text><text class="fl-s" x="${x + 62}" y="${y + 44}">${esc(p.area)}</text></a>`;
+  });
+  if (F.note) h += `<text class="fl-lab" x="${F.note.x}" y="${F.note.y}">${esc(F.note.t)}</text>`;
+  svg.innerHTML = h;
+})();
+
+/* ───────────── The cards ───────────── */
+function card(p) {
+  return `<article class="card ${p.cls}" data-id="${esc(p.id)}">
+    <div class="glyph">${p.glyph}</div>
+    <div class="eyebrow">${esc(p.kind)}</div>
+    <h2><a href="${esc(p.page)}">${esc(p.name)}</a></h2>
+    <p class="sub">${esc(p.sub)}</p>
+    <div class="foot">
+      <span>${p.updated ? `Updated ${day(p.updated)}` : ""}</span>
+      <div class="acts">
+        <a class="hl icon" href="${esc(p.repo)}" title="${esc(p.name)} on GitHub" aria-label="${esc(p.name)} on GitHub">${GH}</a>
+        <a class="go" href="${esc(p.page)}" tabindex="-1" aria-hidden="true">Open the guide <span>→</span></a>
+      </div>
+    </div>
+  </article>`;
+}
+const GUIDE = `<div class="guide">
+    <span class="gi" aria-hidden="true"><svg viewBox="0 0 64 64"><path class="g-ln" d="M18 46 L20 38 L40 18 L46 24 L26 44 Z M36 22 L42 28 M18 46 L26 44"/></svg></span>
+    <div><h2>Write a guide for your pipeline</h2>
+      <p>These guides are made with a Claude skill, <code>pipeline-docs-page</code>, in Claude Code or claude.ai. Point it at a pipeline's repository and it drafts a page like these from the code. To add one here, see <a href="https://github.com/cellgeni/pipelines/blob/main/CONTRIBUTING.md">CONTRIBUTING</a>.</p></div>
+    <div class="g-acts"><a class="pill" href="https://cellgeni.github.io/pipeline-pages/">See how a page is made <span>→</span></a>
+      <a class="go" href="https://github.com/cellgeni/pipeline-pages/releases/latest/download/pipeline-docs-page.zip">Download the skill <span>↓</span></a></div>
+  </div>`;
+
+document.getElementById("grid").innerHTML = PIPELINES.map(card).join("") + GUIDE;
+
+/* theme toggle, same as the docs pages */
+(() => {
+  const btn = document.getElementById("theme"), root = document.documentElement, KEY = "cellgeni-home-theme";
+  const sun = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 5a3 3 0 1 0 0 6a3 3 0 1 0 0-6z M8 1v1.5 M8 13.5V15 M1 8h1.5 M13.5 8H15 M3 3l1 1 M12 12l1 1 M3 13l1-1 M12 4l1-1"/></svg>`;
+  const moon = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z"/></svg>`;
+  const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  const paint = () => { const d = isDark(); btn.innerHTML = d ? sun : moon; const l = `Switch to ${d ? "light" : "dark"} theme`; btn.title = l; btn.setAttribute("aria-label", l); };
+  try { const s = localStorage.getItem(KEY); if (s) root.dataset.theme = s; } catch (e) {}
+  btn.addEventListener("click", () => { root.dataset.theme = isDark() ? "light" : "dark"; try { localStorage.setItem(KEY, root.dataset.theme); } catch (e) {} paint(); });
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", paint);
+  paint();
+})();
+</script>
+</body>
+</html>

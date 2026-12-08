@@ -1,0 +1,7 @@
+{
+  "name": "CellGenIT pipelines",
+  "home": {"href": "index.html", "name": "CellGenIT pipelines"},
+  "team": "Cellular Genomics Informatics, Wellcome Sanger Institute",
+  "homepage": "homepage/index.html",
+  "pr": true
+}

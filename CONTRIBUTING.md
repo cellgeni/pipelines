@@ -1,0 +1,69 @@
+# Adding or updating a guide
+
+For CellGenIT. Anyone else who wants a page for their own pipeline should use the skill on its own, from
+[cellgeni/pipeline-pages](https://github.com/cellgeni/pipeline-pages), not this repository.
+
+## Once
+
+```bash
+git clone --recursive https://github.com/cellgeni/pipelines.git
+cd pipelines
+```
+
+If you cloned without `--recursive`: `git submodule update --init`.
+
+Open Claude Code in this folder. The first time, it offers the **pipeline-pages** plugin from `pipeline-pages/`
+(this repository's `.claude/settings.json`): accept it. The skill then matches the framework the site builds
+with. If it isn't offered, run these two commands in Claude Code:
+
+```
+/plugin marketplace add ./pipeline-pages
+/plugin install pipeline-pages@cellgeni
+```
+
+You also need Python 3.8+, Node 22+ and Chrome for the checks, and the GitHub CLI (`gh`) for the pull request.
+
+## A new guide
+
+Ask Claude: *Make a docs page for ~/path/to/my-pipeline* (a local clone of the pipeline's repository). The
+skill sees `site.json` and works in CellGenIT mode:
+
+1. **A branch,** `guide/<pipeline>`, from an up-to-date `main`.
+2. **Reading the pipeline,** then questions in small rounds:
+   - the recommended setup;
+   - how the steps group;
+   - the modes or entry points;
+   - real values from a run, if you have one;
+   - the page's logo and colours, picked from rendered options.
+3. **The page,** in `pages/<pipeline>/`, with `"public": false`.
+4. **The checks:** the whole site is built, and the new page and the homepage are checked on desktop and phone,
+   in light and dark.
+5. **Where it sits on the homepage map,** if you know what comes before and after it.
+6. **A commit, and a pull request,** after it shows you both and you agree.
+
+Look at the page in your browser at every round: `python3 -m http.server 8766 -d dist`, then
+<http://localhost:8766/<pipeline>.html>.
+
+## Updating a guide
+
+The same: ask Claude to update `pages/<pipeline>/` for the pipeline's new version, or for what you want
+changed. It works on a branch, adds a dated entry to the page's `CHANGELOG.md` and updates `describes` in
+`page.json`.
+
+## Review and publishing
+
+- **Reviewing:** CI builds and checks every guide on the pull request. Download the `site` artifact from the
+  PR's checks to see the built pages.
+- **Merging:** someone other than the author reviews and merges. Claude never merges.
+- **Publishing:** a guide is published once its `page.json` says `"public": true`, which is a separate, deliberate
+  change. On the next push to `main` it appears on <https://cellgeni.github.io/pipelines/> and gets a homepage
+  card.
+
+## Rules of the house
+
+- **Every value on a page comes from the pipeline's code** (options, defaults, file names, columns, resources).
+  Example data is made up and says so.
+- **Don't edit anything in `pipeline-pages/`.** A change the framework needs is a pull request to
+  [cellgeni/pipeline-pages](https://github.com/cellgeni/pipeline-pages). The site picks it up when the
+  submodule moves to its next release (see the README).
+- **Never commit `dist/` or `_site/`.**
