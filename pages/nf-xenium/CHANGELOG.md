@@ -14,3 +14,9 @@
   Find anything warn about the difference.
 - **What you get:** keys and columns from `main.nf` and `segtraq_qc.py`; there is no reference run, so every
   sample ID, path, count and score is made up, and says so.
+- **The overview's command includes QC:** `--run_qc true`, matching the recommended setup the map and Run it
+  already show.
+- **Run it no longer claims step 2 always runs:** Register H&E counts as a step only with `--he_image` (one
+  bundle). With `--manifest`, its hint says rows with `HE` also run step 2, since PALOM runs per row.
+- **Identity:** DAPI indigo with ochre gold, and the motif of a cell redrawn around its transcripts (option A
+  of the rendered comparison, picked by the user).

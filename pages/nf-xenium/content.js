@@ -333,7 +333,7 @@ function runState() {
   const qc = isTrue("--run_qc") || isTrue("--run_multiqc") || (seg && !/^(none|false|0)$/.test(seg));
   const s = new Set(["sheet", "reseg", "xr"]);
   if (isTrue("--mirror")) s.add("mirror");
-  if (xOn("--manifest") || xOn("--he_image")) s.add("palom");      // a manifest row with HE, or --he_image
+  if (xOn("--he_image")) s.add("palom");      // certain only for one bundle with --he_image; a manifest runs it per row with HE (see its hint)
   if (qc) { s.add("qcb"); s.add("qca"); }
   if (ta && mode !== "cells" && vz !== "segmentation") s.add("hulls");
   if (isTrue("--run_tangram") || isTrue("--run_dotpy")) { s.add("types"); if (xOn("--ref_h5ad")) s.add("ref"); }
@@ -380,7 +380,7 @@ const RUN = [
 const ALL = RUN.map(m => m.id);
 const OPTS = [
   {g: "Inputs", f: "--manifest", t: "text", v: "samplesheets/xenium_exp.csv", on: true, only: ["pipeline", "palom", "dotpy", "terra", "nichecompass", "segger_predict"],
-   req: m => m.id !== "pipeline", h: m => m.id === "pipeline" ? "one bundle per row; or <code>--xenium_bundle</code>" : "this mode's own columns: see above",
+   req: m => m.id !== "pipeline", h: m => m.id === "pipeline" ? "one bundle per row; rows with <code>HE</code> also run step 2. Or <code>--xenium_bundle</code>" : "this mode's own columns: see above",
    bad: (v, m = RUN[bd.m]) => m.id === "pipeline" && bd.o["--xenium_bundle"].on && "use --manifest or --xenium_bundle, not both"},
   {g: "Inputs", f: "--xenium_bundle", t: "text", v: "/path/to/xenium/output-bundle", only: ["pipeline", "integrate_omero"],
    req: m => m.id === "integrate_omero", h: () => "a single bundle instead of a manifest"},
