@@ -1,0 +1,145 @@
+# Publish the site on GitHub Pages (Settings → Pages → Source: GitHub Actions), with a preview of every open
+# pull request. A Pages deploy replaces the whole site, so each run rebuilds all of it from main:
+#   /                    the public pages and a homepage listing only them (nothing, until a page is public)
+#   /pr-preview/pr-<N>/  every page of open pull request N, public or not, and its homepage
+# It runs when the Pages workflow finishes (a push to main, or a pull request opened, updated or closed), so
+# it always runs on main: the github-pages environment lets only main deploy.
+#
+# Pull requests from forks get no preview: their pages would go out on cellgeni.github.io unreviewed.
+# A preview's address is public, though nothing links to it.
+#
+# Jobs: `build` runs pull requests' code (a page's drawings make its homepage logo) with read-only access,
+# using main's framework; `deploy` and `comment` hold the write access and run none of it.
+name: Deploy
+
+on:
+  workflow_run:
+    workflows: [Pages]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-deploy             # one at a time; a newer run waits, and replaces any run still waiting
+  cancel-in-progress: false
+
+jobs:
+  build:
+    # a push to main deploys only once its checks passed; a pull request's run, whatever happened
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      github.event.workflow_run.event == 'pull_request' ||
+      github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          submodules: true
+          fetch-depth: 0              # to find where each pull request branched from main
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: The public site
+        run: |
+          mkdir -p _site
+          n=$(python3 -c 'import json,glob; print(sum(json.load(open(f)).get("public") is True for f in glob.glob("pages/*/page.json")))')
+          if [ "$n" -gt 0 ]; then
+            python3 pipeline-pages/framework/build.py --site . --public -o _site
+          else
+            echo "::notice::No page is public yet: only the previews are deployed. Set \"public\": true in a page's page.json to publish it."
+          fi
+
+      - name: The open pull requests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 100 \
+            --json number,headRefOid,isCrossRepository \
+            --jq '.[] | select(.isCrossRepository | not) | "\(.number) \(.headRefOid)"' > prs
+          echo "$(wc -l < prs) open pull requests from this repository"
+          while read -r n sha; do
+            git fetch --no-tags --quiet origin "refs/pull/$n/head"
+          done < prs
+
+      - name: A preview of each
+        run: .github/build-previews.sh _site prs
+
+      - name: Something to deploy                # with nothing public and no pull request open, still
+        run: |                                    # deploy, so the last closed one's preview goes
+          [ -n "$(ls -A _site)" ] || printf '<!doctype html><title>Not found</title><p>Nothing here yet.</p>\n' > _site/404.html
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: previews
+          path: prs.tsv
+          retention-days: 1
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  comment:
+    # one comment per pull request, edited in place on later runs (an edit sends no notification)
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+      issues: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: previews
+
+      - name: Post or update the preview link
+        env:
+          GH_TOKEN: ${{ github.token }}
+          URL: ${{ needs.deploy.outputs.url }}
+        run: |
+          marker='<!-- pages-preview -->'
+          while IFS=$'\t' read -r n sha status changed; do
+            [ -n "$n" ] || continue
+            at="pr-preview/pr-$n/"
+            if [ "$status" = ok ]; then
+              links="[the homepage](${URL}${at})"
+              for id in $changed; do links+=" · [$id](${URL}${at}$id.html)"; done
+              body="$marker
+          **Preview** of this pull request's pages, built from ${sha:0:7}: $links
+
+          Rebuilt on every push, and taken down once the pull request closes. Anyone with the link can open it."
+            else
+              body="$marker
+          The preview didn't build at ${sha:0:7}. The **build** check on this pull request shows why."
+            fi
+            id=$(gh api "repos/$GITHUB_REPOSITORY/issues/$n/comments" --paginate \
+                   --jq ".[] | select(.body | startswith(\"$marker\")) | .id" | head -n1)
+            if [ -n "$id" ]; then
+              gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -f body="$body" > /dev/null
+            else
+              gh api "repos/$GITHUB_REPOSITORY/issues/$n/comments" -f body="$body" > /dev/null
+            fi
+            echo "#$n: $status"
+          done < prs.tsv

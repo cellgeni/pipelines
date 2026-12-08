@@ -52,8 +52,11 @@ changed. It works on a branch, adds a dated entry to the page's `CHANGELOG.md` a
 
 ## Review and publishing
 
-- **Reviewing:** CI builds and checks every guide on the pull request. Download the `site` artifact from the
-  PR's checks to see the built pages.
+- **Reviewing:** CI builds and checks every guide on the pull request, then posts a comment with a link to the
+  built pages: `https://cellgeni.github.io/pipelines/pr-preview/pr-<N>/`. It is rebuilt on every push and taken
+  down once the pull request closes. Anyone with the link can open it, so it suits colleagues who review without
+  checking anything out. A pull request from a fork gets no preview: download the `site` artifact from its checks
+  instead.
 - **Merging:** someone other than the author reviews and merges. Claude never merges.
 - **Publishing:** a guide is published once its `page.json` says `"public": true`, which is a separate, deliberate
   change. On the next push to `main` it appears on <https://cellgeni.github.io/pipelines/> and gets a homepage
