@@ -6,7 +6,7 @@ Each guide has:
 - its inputs and what you get;
 - a command builder.
 
-The guides are built with the **pipeline-docs-page** skill and its framework. Both live in
+The guides are built with the **pipeline-pages** skill and its framework. Both live in
 [cellgeni/pipeline-pages](https://github.com/cellgeni/pipeline-pages), pinned here as a submodule.
 
 | | |
