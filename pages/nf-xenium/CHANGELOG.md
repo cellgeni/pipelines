@@ -18,5 +18,6 @@
   already show.
 - **Run it no longer claims step 2 always runs:** Register H&E counts as a step only with `--he_image` (one
   bundle). With `--manifest`, its hint says rows with `HE` also run step 2, since PALOM runs per row.
-- **Identity:** DAPI indigo with ochre gold, and the motif of a cell redrawn around its transcripts (option A
-  of the rendered comparison, picked by the user).
+- **Identity:** DAPI indigo with ochre gold (option A of the colour comparison, the user's pick). The logo is
+  tissue cut into cells: packed grey cells round one cell redrawn in indigo around its transcripts (option C
+  of the logo comparison, the user's pick), in the header, favicon, hero, section marks and homepage card.
