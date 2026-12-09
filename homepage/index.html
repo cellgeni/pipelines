@@ -192,7 +192,7 @@ footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line);
     </summary>
     <div class="fl-body">
       <p>Alignment comes first and is not one of these pipelines. Click a pipeline to open its guide.</p>
-      <div class="flow-wrap"><svg id="flowMap" viewBox="0 0 1100 300" role="group" aria-label="How the pipelines fit together"></svg></div>
+      <div class="flow-wrap"><svg id="flowMap" viewBox="0 0 1100 200" role="group" aria-label="How the pipelines fit together"></svg></div>
     </div>
   </details>
 
@@ -215,7 +215,7 @@ footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line);
    repo, colours), its logo (motifGlyph() in scenes.js) and the date of its latest CHANGELOG entry. ORDER sets the
    order; a page not listed comes after, by name. FLOW places the pipelines on the "how they fit together" map.
    ──────────────────────────────────────────────────────────── */
-const ORDER = ["nf-scautoqc", "nf-autoannotate", "nf-larry", "nf-demultiplex-matfet"];
+const ORDER = ["nf-scautoqc", "nf-autoannotate", "nf-demultiplex-matfet"];
 const PIPELINES = /*@PIPELINES@*/[].sort((a, b) => ((ORDER.indexOf(a.id) + 1) || 999) - ((ORDER.indexOf(b.id) + 1) || 999) || a.name.localeCompare(b.name));
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 const GH = document.querySelector('.top a.hl.icon svg').outerHTML;
@@ -238,16 +238,13 @@ document.getElementById("brandMark").innerHTML = PIPELINES.slice(0, 4).map((p, i
    Inputs on the left, alignment (not one of these pipelines) in the middle, the pipelines on the right, each a
    link to its guide. The links say what each pipeline reads, from its own sample sheet and inputs. */
 const FLOW = {
-  files: [{id: "gex", x: 0, y: 40, t: "10x libraries", s: "gene-expression reads"},
-          {id: "larryReads", x: 0, y: 224, t: "LARRY barcode reads", s: "from the same cells"}],
+  files: [{id: "gex", x: 0, y: 40, t: "10x libraries", s: "gene-expression reads"}],
   ext: {x: 236, y: 30, w: 210, h: 92, t: "STARsolo or Cell Ranger", s: ["then CellBender, where used", "not one of these pipelines"]},
-  nodes: {"nf-scautoqc": [590, 22], "nf-autoannotate": [876, 22], "nf-demultiplex-matfet": [590, 122], "nf-larry": [590, 222]},
+  nodes: {"nf-scautoqc": [590, 22], "nf-autoannotate": [876, 22], "nf-demultiplex-matfet": [590, 122]},
   W: 224, H: 60,
   wires: [{d: "M200 68 H236"},
           {d: "M446 52 H590", lab: "STARsolo + CellBender", lx: 454, ly: 44},
           {d: "M446 86 C522 86 522 152 590 152", lab: "BAMs and matrices", lx: 454, ly: 78},
-          {d: "M446 108 C488 108 488 240 590 240", lab: "GEX matrices", lx: 496, ly: 204},
-          {d: "M200 264 H590", lab: "LARRY reads", lx: 380, ly: 258},
           {d: "M814 52 H876", lab: "often next", lx: 845, ly: 42, mid: true, dash: true}],
   note: {x: 876, y: 100, t: "or any AnnData, one per sample"},
 };
