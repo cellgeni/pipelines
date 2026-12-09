@@ -25,7 +25,7 @@
     }
   ],
   "describes": "nf-autoannotate, branch main (d45b048), container autoannotate-0.1.0",
-  "public": false,
+  "public": true,
   "area": "Annotation",
   "kind": "single-cell annotation",
   "summary": "CellTypist, scANVI and Pan-Human Azimuth labels for every query cell.",

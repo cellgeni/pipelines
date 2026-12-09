@@ -12,7 +12,7 @@
     }
   ],
   "describes": "nf-demultiplex-matfet, branch main (3832e4b)",
-  "public": false,
+  "public": true,
   "area": "Genotyping",
   "kind": "single-cell genotyping",
   "summary": "Maternal/fetal demultiplexing of single-cell samples, in pregnancy or fetal-tissue mode.",

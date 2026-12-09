@@ -17,7 +17,7 @@
     }
   ],
   "describes": "nf-scautoqc 26-343, branch main, container 26-177",
-  "public": false,
+  "public": true,
   "area": "Quality control",
   "kind": "single-cell QC",
   "summary": "Automatic quality control, doublet scoring and scVI integration for single-cell RNA-seq.",
