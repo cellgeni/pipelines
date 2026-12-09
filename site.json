@@ -1,6 +1,7 @@
 {
   "name": "CellGenIT pipelines",
-  "home": {"href": "index.html", "name": "CellGenIT pipelines"},
+  "home": {"href": "index.html", "name": "CellGenIT pipelines",
+           "icon": "<svg viewBox='0 0 28 28' fill='#5161c9' aria-hidden='true'><circle cx='8.5' cy='8.5' r='7.6'/><circle cx='23.5' cy='4' r='3.2'/><circle cx='23.5' cy='14' r='2.3'/><circle cx='4' cy='23.5' r='2.3'/><circle cx='14' cy='23.5' r='3.9'/><circle cx='23.5' cy='23.5' r='2.3'/></svg>"},
   "team": "Cellular Genomics Informatics, Wellcome Sanger Institute",
   "homepage": "homepage/index.html",
   "pr": true
