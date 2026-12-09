@@ -24,8 +24,17 @@ repository's `.claude/settings.json`): accept it. If it isn't offered, run these
 /plugin install pipeline-pages@cellgeni
 ```
 
-**In another agent** that reads Agent Skills, add the skill from `pipeline-pages/skills/pipeline-pages/`, or just
-ask; the agent finds it through `AGENTS.md`.
+**In Codex or the ChatGPT desktop app,** add the pinned copy's marketplace, then install **pipeline-pages** from
+the Plugins Directory:
+
+```
+codex plugin marketplace add ./pipeline-pages
+```
+
+**In Antigravity:** `agy plugin install ./pipeline-pages`.
+
+**In any other agent** that reads Agent Skills, add the skill from `pipeline-pages/skills/pipeline-pages/`, or
+just ask; the agent finds it through `AGENTS.md`.
 
 You also need Python 3.8+, Node 22+ and Chrome for the checks, and the GitHub CLI (`gh`) for the pull request.
 
