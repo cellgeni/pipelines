@@ -1,0 +1,2 @@
+/* nf-xenium: the operation motif (tissue cut into cells, one of them redrawn in the accent around its transcripts) */
+.motif .mg-new { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.4; stroke-linejoin: round; }

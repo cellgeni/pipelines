@@ -1,0 +1,77 @@
+<div class="hero">
+    <div class="eyebrow">Nextflow pipeline · Xenium spatial transcriptomics</div>
+    <h1>nf-xenium</h1>
+    <p class="subtitle">A toolbox for processing Xenium data</p>
+    <p class="lede">It redraws the cells of a Xenium output bundle with one or more segmentation methods
+      (<a href="https://doi.org/10.1038/s41592-025-02697-0">proseg</a>, Jones et al., 2025, by default; Segger, Baysor, Cellpose, StarDist
+      or InstanSeg on request), imports each result back into the bundle with
+      <a href="https://www.10xgenomics.com/support/software/xenium-ranger">Xenium Ranger</a>, and can check the
+      result with SegTraQ and MultiQC, register an H&amp;E image, map cell types and export AnnData for further analysis.</p>
+  </div>
+  <div class="journey-wrap"><svg class="journey" id="journey" viewBox="0 0 1240 262" role="img" aria-label="From a Xenium bundle to resegmented bundles, checked and ready for analysis, in four beats"></svg></div>
+  <div class="givget">
+    <div><div class="eyebrow">You give</div><h3>Xenium output bundles</h3>
+      <div class="mini-file"><b>manifest.csv</b><br>id,xenium_exp,HE,ref_h5ad<br>sample_1,/path/to/bundle,/path/to/he.ndpi,…</div>
+      <ul><li>one <b>bundle</b> per row (<code>xenium_exp</code>), as Xenium writes it</li>
+          <li>optionally an <b>H&amp;E image</b> and a <b>reference</b> <code>.h5ad</code> per sample</li></ul></div>
+    <div><div class="eyebrow">You run</div><h3>One command</h3>
+      <pre class="cmd">nextflow run main.nf \
+  --manifest manifest.csv \
+  --segmentation_methods proseg \
+  --run_qc true \
+  -profile sanger,singularity \
+  -resume</pre>
+      <p class="need">Needs Nextflow 26.10 or later. On the Sanger farm use <code>-profile sanger,singularity</code>; locally,
+        <code>-profile local,docker</code>. Build your own command under <a href="#modes">Run it</a>.</p></div>
+    <div><div class="eyebrow">You get, per sample and method</div><h3>A resegmented bundle</h3>
+      <ul><li class="out-file main"><code>bundles/&lt;sample_id&gt;/&lt;method&gt;/</code></li>
+          <li class="out-file"><code>bundles.csv</code><span class="j-note">an index of them</span></li>
+          <li class="out-file"><code>segmentation/&lt;method&gt;/…</code><span class="j-note">the polygons</span></li>
+          <li class="out-file"><code>qc/segtraq/…</code><span class="j-note">before and after</span></li>
+          <li class="out-file"><code>downstream/…</code><span class="j-note">if you ask for it</span></li></ul></div>
+  </div>
+
+  <!-- ───────────── Tour ───────────── -->
+  <section id="tour-section" style="margin-top:40px">
+    <div class="sec-head">
+      <div class="eyebrow">The pipeline, step by step</div>
+      <h2>Check, resegment, import, check again, analyse</h2>
+      <p>Click any box on the map (the manifest shows its format), or use <b>Back</b> / <b>Next</b>, the dots, or <kbd>←</kbd> <kbd>→</kbd>.
+        The number on a box is its step. Stacked boxes run once per bundle (or per bundle and method), all in parallel.
+        Steps in the side lane run alongside the main line. Dotted boxes run only when you ask for them, or (S1, I1) only with their own <code>--mode</code>.</p>
+    </div>
+    <div data-pd="tour"></div>
+  </section>
+
+  <!-- ───────────── What you get ───────────── -->
+  <section id="outputs">
+    <div class="sec-head">
+      <div class="eyebrow">What you get</div>
+      <h2>A resegmented bundle per sample and method, with its checks beside it</h2>
+      <p>Everything lands in <code>--out_dir</code>, by default a time-stamped folder in the launch directory. Each sample gets one
+        Xenium Ranger bundle per segmentation method under <code>bundles/</code>, indexed by <code>bundles.csv</code>. Pick a file to see
+        what it holds and which step writes it.</p>
+    </div>
+    <div data-pd="outputs"></div>
+  </section>
+
+  <!-- ───────────── Run it ───────────── -->
+  <section id="modes">
+    <div class="sec-head">
+      <div class="eyebrow">Run it</div>
+      <h2>The whole pipeline, or one stage with <code style="font-size:.7em">--mode</code></h2>
+      <p>Leave out <code>--mode</code> for the full pipeline. The other modes run one stage on its own, from their own inputs. Pick one, then tick
+        options: the steps follow your QC and downstream choices, and the command updates as you go. Only options read by a step that runs are offered.</p>
+    </div>
+    <div data-pd="run"></div>
+  </section>
+
+  <!-- ───────────── Find anything ───────────── -->
+  <section id="find">
+    <div class="sec-head">
+      <div class="eyebrow">Find anything</div>
+      <h2>Every flag, under the step that reads it</h2>
+      <p>Press <kbd>/</kbd> anywhere to search, <kbd>↑</kbd> <kbd>↓</kbd> to move; a flag opens in place, and the map shows the steps that read it. Click a step on the map for its flags. Columns, files and steps are found too, each with a link to where the page explains it.</p>
+    </div>
+    <div data-pd="find"></div>
+  </section>

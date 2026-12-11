@@ -1,0 +1,38 @@
+{
+  "id": "nf-xenium",
+  "name": "nf-xenium",
+  "description": "A step-by-step tour of nf-xenium: resegment Xenium output bundles with proseg, Segger, Baysor, Cellpose, StarDist or InstanSeg, import the cells back with Xenium Ranger, then QC and optional downstream analyses.",
+  "repo": "https://github.com/cellgeni/nf-xenium",
+  "docs": "",
+  "links": [
+    {
+      "kind": "method",
+      "href": "https://www.10xgenomics.com/support/software/xenium-ranger",
+      "title": "Xenium Ranger, 10x Genomics",
+      "word": "Xenium Ranger"
+    }
+  ],
+  "describes": "nf-xenium 1.0.0, branch main (7b6859c)",
+  "public": false,
+  "area": "Spatial segmentation",
+  "kind": "Xenium spatial transcriptomics",
+  "summary": "Resegment Xenium bundles with one or more methods, import them back with Xenium Ranger, then QC and downstream analyses.",
+  "credit": "Made by Batuhan Cakir using Claude Opus 5.5.",
+  "colors": {
+    "light": {
+      "accent": "#3b4f9a",
+      "accent-2": "#4a5fac",
+      "accent-soft": "#e8ebf6",
+      "gold": "#8c6014",
+      "gold-soft": "#f4ead6"
+    },
+    "dark": {
+      "accent": "#a7b5ec",
+      "accent-2": "#bfcaf2",
+      "accent-soft": "#252a3d",
+      "gold": "#d9a54a",
+      "gold-soft": "#33291a"
+    }
+  },
+  "favicon": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 44'><path d='M8.5 3.5 C12.64 3.5 16 6.41 16 10 C16 13.59 12.64 16.5 8.5 16.5 C4.36 16.5 1 13.59 1 10 C1 6.41 4.36 3.5 8.5 3.5 Z M31 3.2 C34.87 3.2 38 6.02 38 9.5 C38 12.98 34.87 15.8 31 15.8 C27.13 15.8 24 12.98 24 9.5 C24 6.02 27.13 3.2 31 3.2 Z M33.5 19.7 C36.26 19.7 38.5 22.97 38.5 27 C38.5 31.03 36.26 34.3 33.5 34.3 C30.74 34.3 28.5 31.03 28.5 27 C28.5 22.97 30.74 19.7 33.5 19.7 Z M21 33.5 C25.42 33.5 29 35.74 29 38.5 C29 41.26 25.42 43.5 21 43.5 C16.58 43.5 13 41.26 13 38.5 C13 35.74 16.58 33.5 21 33.5 Z M6 20 C9.04 20 11.5 23.36 11.5 27.5 C11.5 31.64 9.04 35 6 35 C2.96 35 0.5 31.64 0.5 27.5 C0.5 23.36 2.96 20 6 20 Z' fill='#f0ebe2' stroke='#85878c' stroke-width='1.2'/><circle cx='6' cy='8.5' r='1.3' fill='#9a9ca0'/><circle cx='10' cy='6.5' r='1.3' fill='#9a9ca0'/><circle cx='31' cy='7' r='1.3' fill='#9a9ca0'/><circle cx='35' cy='10' r='1.3' fill='#9a9ca0'/><circle cx='35' cy='25' r='1.3' fill='#9a9ca0'/><circle cx='34.5' cy='30' r='1.3' fill='#9a9ca0'/><circle cx='18.5' cy='40.5' r='1.3' fill='#9a9ca0'/><circle cx='24.5' cy='40' r='1.3' fill='#9a9ca0'/><circle cx='4.5' cy='25' r='1.3' fill='#9a9ca0'/><circle cx='5.5' cy='31' r='1.3' fill='#9a9ca0'/><path d='M20.5 13.5 C26.5 13.2 29.5 17.5 29 23 C28.6 28.5 25 31.5 20 31.2 C14.5 31 11.5 27 12 22 C12.4 17 15 13.7 20.5 13.5 Z' fill='#e8ebf6' stroke='#3b4f9a' stroke-width='1.8' stroke-linejoin='round'/><circle cx='17' cy='18' r='1.7' fill='#3b4f9a'/><circle cx='22.5' cy='17' r='1.7' fill='#3b4f9a'/><circle cx='25.5' cy='21.5' r='1.7' fill='#3b4f9a'/><circle cx='19.5' cy='22.5' r='1.7' fill='#3b4f9a'/><circle cx='16' cy='26' r='1.7' fill='#3b4f9a'/><circle cx='22' cy='27' r='1.7' fill='#3b4f9a'/></svg>"
+}
