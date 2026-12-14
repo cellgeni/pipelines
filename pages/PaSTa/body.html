@@ -1,0 +1,78 @@
+<div class="hero">
+    <div class="eyebrow">Nextflow pipeline · image-based spatial transcriptomics</div>
+    <h1>PaSTa</h1>
+    <p class="subtitle">Pan-spatial transcriptomics analysis</p>
+    <p class="lede">It takes microscopy images of in situ sequencing-like, MERFISH-like or RNAScope-like experiments through to
+      transcripts in cells: it registers the imaging cycles, segments cells and calls spots with
+      <a href="https://github.com/weigertlab/spotiflow">Spotiflow</a> tile by tile, decodes the spots with PoSTcode, and writes one
+      <a href="https://spatialdata.scverse.org/">SpatialData</a> dataset per sample, with OMERO tables and a Vitessce view.
+      Formerly Image-ST; cite it from its <a href="https://workflowhub.eu/workflows/1841?version=1">WorkflowHub</a> entry and
+      <code>CITATION.cff</code>, with the tools it builds on.</p>
+  </div>
+  <div class="journey-wrap"><svg class="journey" id="journey" viewBox="0 0 1240 262" role="img" aria-label="From cycles of microscopy images to one SpatialData dataset per sample, in four beats"></svg></div>
+  <div class="givget">
+    <div><div class="eyebrow">You give</div><h3>Images and a codebook</h3>
+      <div class="mini-file"><b>params.yaml</b><br>images:<br>&nbsp;&nbsp;- [{id: sample_1}, [cycle files]]<br>codebook:<br>&nbsp;&nbsp;- [{id: sample_1}, codebook.xlsx, …]</div>
+      <ul><li>per sample, the <b>cycle images</b> in order (or one <b>stack</b>)</li>
+          <li>a <b>codebook</b> to decode with; none for peak counting</li></ul></div>
+    <div><div class="eyebrow">You run</div><h3>One command</h3>
+      <pre class="cmd">nextflow run . \
+  -profile lsf,singularity \
+  --workflow decoding_image_series \
+  -params-file params.yaml \
+  -resume</pre>
+      <p class="need">From a clone of the repository; needs Nextflow 26.10 or later. Locally, use <code>-profile local,docker</code>.
+        Start from <code>params_templates/</code>, or build your own command under <a href="#modes">Run it</a>.</p></div>
+    <div><div class="eyebrow">You get, per sample</div><h3>A SpatialData dataset</h3>
+      <ul><li class="out-file main"><code>spatialdata/&lt;sample_id&gt;.sdata</code></li>
+          <li class="out-file"><code>…_count_matrix.csv</code><span class="j-note">cells × genes</span></li>
+          <li class="out-file"><code>decoded/…</code><span class="j-note">every spot's gene</span></li>
+          <li class="out-file"><code>segmentation/</code>, <code>peaks/</code><span class="j-note">cells, spots</span></li>
+          <li class="out-file"><code>omero_tables/</code>, <code>vitessce/</code><span class="j-note">exports</span></li></ul></div>
+  </div>
+
+  <!-- ───────────── Tour ───────────── -->
+  <section id="tour-section" style="margin-top:40px">
+    <div class="sec-head">
+      <div class="eyebrow">The pipeline, step by step</div>
+      <h2>Register, find cells and spots, decode, assemble, export</h2>
+      <p>Click any box on the map (the images show their format), or use <b>Back</b> / <b>Next</b>, the dots, or <kbd>←</kbd> <kbd>→</kbd>.
+        The number on a box is its step, in the full run (<code>--workflow decoding_image_series</code>). Stacked boxes run once per sample,
+        all samples in parallel. Cells and spots are found side by side, and only meet when SpatialData is built. The small files in a
+        box are the inputs that step reads; the dashed line is peak counting, whose spots go straight to SpatialData.</p>
+    </div>
+    <div data-pd="tour"></div>
+  </section>
+
+  <!-- ───────────── What you get ───────────── -->
+  <section id="outputs">
+    <div class="sec-head">
+      <div class="eyebrow">What you get</div>
+      <h2>A SpatialData store per sample, and every step's table beside it</h2>
+      <p>Everything lands in <code>out_dir</code>, by default <code>./output</code>, one folder per kind of result. Peak counting writes
+        only <code>spatialdata/</code>, <code>segmentation/</code>, <code>peaks/</code> and, with MicroAligner, <code>registration_configs/</code>.
+        Pick a file to see what it holds and which step writes it.</p>
+    </div>
+    <div data-pd="outputs"></div>
+  </section>
+
+  <!-- ───────────── Run it ───────────── -->
+  <section id="modes">
+    <div class="sec-head">
+      <div class="eyebrow">Run it</div>
+      <h2>Decode or count peaks, from separate cycles or one stack</h2>
+      <p><code>--workflow</code> picks one of four workflows; it is required. Pick one, then tick options: only options read by a step that
+        runs in that workflow are offered, and the command updates as you go. Inputs and lists go in the <code>-params-file</code>.</p>
+    </div>
+    <div data-pd="run"></div>
+  </section>
+
+  <!-- ───────────── Find anything ───────────── -->
+  <section id="find">
+    <div class="sec-head">
+      <div class="eyebrow">Find anything</div>
+      <h2>Every parameter, under the step that reads it</h2>
+      <p>Press <kbd>/</kbd> anywhere to search, <kbd>↑</kbd> <kbd>↓</kbd> to move; a parameter opens in place, and the map shows the steps that read it. Click a step on the map for its parameters. Columns, files and processes are found too, each with a link to where the page explains it.</p>
+    </div>
+    <div data-pd="find"></div>
+  </section>

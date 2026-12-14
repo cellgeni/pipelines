@@ -1,0 +1,2 @@
+/* PaSTa: the operation motif (one spot read through a stack of imaging cycles; the front cycle in the accent) */
+.motif .mg-front { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.3; }

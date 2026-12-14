@@ -1,0 +1,38 @@
+{
+  "id": "PaSTa",
+  "name": "PaSTa",
+  "description": "A step-by-step tour of PaSTa: register imaging cycles, segment cells, call spots with Spotiflow, decode them with PoSTcode and build a SpatialData dataset, with OMERO and Vitessce exports.",
+  "repo": "https://github.com/cellgeni/PaSTa",
+  "docs": "",
+  "links": [
+    {
+      "kind": "link",
+      "href": "https://workflowhub.eu/workflows/1841?version=1",
+      "title": "PaSTa on WorkflowHub",
+      "word": "WorkflowHub"
+    }
+  ],
+  "describes": "PaSTa 0.2.0, branch main (aad0bdd)",
+  "public": false,
+  "area": "Spatial imaging",
+  "kind": "image-based spatial transcriptomics",
+  "summary": "Microscopy cycles to decoded transcripts, segmented cells and a SpatialData dataset, with OMERO and Vitessce exports.",
+  "credit": "Made by Batuhan Cakir using Claude Opus 5.5.",
+  "colors": {
+    "light": {
+      "accent": "#a13d2d",
+      "accent-2": "#b04a39",
+      "accent-soft": "#f6e7e3",
+      "gold": "#8c6014",
+      "gold-soft": "#f4ead6"
+    },
+    "dark": {
+      "accent": "#ef9a88",
+      "accent-2": "#f4b2a4",
+      "accent-soft": "#3a2522",
+      "gold": "#d9a54a",
+      "gold-soft": "#33291a"
+    }
+  },
+  "favicon": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 44'><rect x='2' y='3' width='22' height='22' rx='4' fill='#f0ebe2' stroke='#85878c' stroke-width='1.2'/><rect x='9' y='11' width='22' height='22' rx='4' fill='#f0ebe2' stroke='#85878c' stroke-width='1.2'/><rect x='16' y='19' width='22' height='22' rx='4' fill='#f6e7e3' stroke='#a13d2d' stroke-width='1.6'/><circle cx='6.5' cy='7.5' r='2.5' fill='#a13d2d'/><circle cx='13.5' cy='15.5' r='2.5' fill='#9a9ca0'/><circle cx='20.5' cy='23.5' r='2.5' fill='#a13d2d'/></svg>"
+}
