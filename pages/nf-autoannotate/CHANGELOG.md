@@ -1,5 +1,21 @@
 # nf-autoannotate page
 
+## 2026-12-14 · describes nf-autoannotate 0.2.1, branch main (208a12b), container autoannotate-0.2.1 · framework 1.0.0
+
+- **CellTypist training on a GPU** (`--celltypist_use_gpu`, default `true`): Train CellTypist's card carries the GPU
+  chip, and its step says the final fit runs on the GPU with cuML while gene selection stays on CPU; resources are
+  4 CPUs + 1 shared GPU on the `gpu` queue, or the `normal` queue with `false`. New in Run it and Find anything, with
+  the cuML and solver caveats; `use_gpu` in the example `celltypist_model_metadata.json`; the intro's GPU line
+  names CellTypist training too. Annotation stays on CPU.
+- **The CellTypist gene-overlap threshold is a setting** (`--celltypist_min_model_gene_overlap`, default `0.8`): the
+  annotation step, the pretrained-models view and the scene give it as the default, not a fixed 80 %, and say when
+  to lower it (genes cut to those every sample shares), that the rest are zero-filled with a warning below 80 %,
+  and that no shared genes always fails. New in Run it (a fraction from 0 to 1) and Find anything.
+- **Validation reads names, not the AnnData:** both checks open the files with h5py, reading cell and gene names
+  and column names (plus the `--ref_filter_col` values); the raw-count check reads the matrix in chunks. Tool tags,
+  the reference step's Reads line and its scene say so; the query step gives the measured memory (under 600 MB for a
+  758,815-cell query, against 33 GB).
+
 ## 2026-12-07 · framework 1.0.0
 
 - **New colours:** moss (#536521 / dark #b4c67a), with the shared ochre gold, picked from rendered options; the old pair was too close to nf-larry's violet. The favicon follows.

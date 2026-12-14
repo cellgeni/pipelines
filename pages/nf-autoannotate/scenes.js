@@ -51,7 +51,7 @@ function sceneValidateRef() {
   h += `<g class="ap" ${D(0, 1.7)}>${k.file(408, 166, 138, 84, "acc")}
     ${txt("sc-mono", 420, 192, "reference_")}${txt("sc-mono", 420, 208, "genes.txt")}
     ${txt("sc-ts", 420, 232, "every gene")}</g>`;
-  h += `<g class="af" ${D(0, 2.2)}>${txt("sc-ts", 16, 290, "Opened in backed mode: only names and obs are read, never the matrix.")}
+  h += `<g class="af" ${D(0, 2.2)}>${txt("sc-ts", 16, 290, "Read with h5py: names and column lists only, never the matrix.")}
     ${txt("sc-ts", 16, 308, "Gene IDs count as Ensembl when ≥ 80 % of the first 1,000 look like ENS…G.")}</g>`;
   return h;
 }
@@ -148,7 +148,7 @@ function sceneAnnotCt() {
     ${txt("sc-ts", 172, 76, "10,000 per cell,")}${txt("sc-ts", 172, 94, "then log1p")}</g>`;
   h += wire("M314 70 H330", .9);
   h += `<g class="ap" ${D(0, 1)}>${k.panel(334, 30, 212, 80, 12)}${txt("sc-ts", 346, 50, "align to the model's genes")}
-    ${k.genes(348, 60, "1111x11111111x1111111111", 7.8)}${txt("sc-tw", 346, 100, "stop if < 80 % present")}</g>`;
+    ${k.genes(348, 60, "1111x11111111x1111111111", 7.8)}${txt("sc-tw", 346, 100, "stop if < 80 % (the default)")}</g>`;
   const group = (x0, labels, roles, delay) => {
     let g = `<ellipse cx="${x0 + 106}" cy="214" rx="104" ry="60" class="sc-box sc-dash" style="fill:none"/>`;
     labels.forEach((l, i) => {

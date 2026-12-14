@@ -17,7 +17,7 @@
       <pre class="cmd">module load cellgen/nextflow
 nextflow run main.nf \
   -params-file my-run.params.yml</pre>
-      <p class="need">Runs on the Sanger farm (LSF, Singularity); scANVI steps go to the <code>gpu</code> queue. Start from
+      <p class="need">Runs on the Sanger farm (LSF, Singularity); scANVI steps and CellTypist training go to the <code>gpu</code> queue. Start from
         <code>examples/autoannotate.params.yml</code>, or build your own command under <a href="#modes">Run it</a>.</p></div>
     <div><div class="eyebrow">You get, per query</div><h3>Your object, annotated</h3>
       <ul><li class="out-file main"><code>&lt;project_tag&gt;.&lt;sample_id&gt;.annotated.h5ad</code></li>
