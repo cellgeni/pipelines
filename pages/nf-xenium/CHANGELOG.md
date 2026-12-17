@@ -1,5 +1,9 @@
 # nf-xenium page
 
+## 2026-12-17 · framework 1.0.1
+
+- **Favicon redrawn for a browser tab** (framework design.md §11, Favicon): one solid cell with four white transcripts in it, made for 16 px. It switches to the dark colours in a dark browser.
+
 ## 2026-12-09 · describes nf-xenium 1.0.0, branch main (7b6859c) · framework 1.0.0
 
 - **New page.** Nine steps on the vertical map: mirror, register H&E (PALOM), QC before, resegment (cells and

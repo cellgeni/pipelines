@@ -34,5 +34,5 @@
       "gold-soft": "#33291a"
     }
   },
-  "favicon": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 44'><rect x='2' y='3' width='22' height='22' rx='4' fill='#f0ebe2' stroke='#85878c' stroke-width='1.2'/><rect x='9' y='11' width='22' height='22' rx='4' fill='#f0ebe2' stroke='#85878c' stroke-width='1.2'/><rect x='16' y='19' width='22' height='22' rx='4' fill='#f6e7e3' stroke='#a13d2d' stroke-width='1.6'/><circle cx='6.5' cy='7.5' r='2.5' fill='#a13d2d'/><circle cx='13.5' cy='15.5' r='2.5' fill='#9a9ca0'/><circle cx='20.5' cy='23.5' r='2.5' fill='#a13d2d'/></svg>"
+  "favicon": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><style>.b{fill:#f0ebe2;stroke:#85878c}.a{fill:#a13d2d}.o{fill:#fff}@media (prefers-color-scheme:dark){.b{fill:#2c2d30;stroke:#9aa0a6}.a{fill:#ef9a88}.o{fill:#2a1714}}</style><rect class='b' x='2' y='2' width='19' height='19' rx='3.5' stroke-width='2.2'/><rect class='a' x='11' y='11' width='19' height='19' rx='3.5'/><circle class='a' cx='6.6' cy='6.6' r='2.6'/><circle class='o' cx='20.5' cy='20.5' r='4'/></svg>"
 }

@@ -1,5 +1,9 @@
 # PaSTa page
 
+## 2026-12-17 · framework 1.0.1
+
+- **Favicon redrawn for a browser tab** (framework design.md §11, Favicon): two imaging cycles, the front one solid with a white spot, made for 16 px. It switches to the dark colours in a dark browser.
+
 ## 2026-12-14 · describes PaSTa 0.2.0, branch main (aad0bdd) · framework 1.0.0
 
 - **New page.** Nine steps on the vertical map: register cycles (MicroAligner or VALIS, two parts of one step),

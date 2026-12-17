@@ -1,5 +1,9 @@
 # nf-autoannotate page
 
+## 2026-12-17 · framework 1.0.1
+
+- **Favicon redrawn for a browser tab** (framework design.md §11, Favicon): the solid query dot branching to three label tags, with thicker lines, made for 16 px. It switches to the dark colours in a dark browser.
+
 ## 2026-12-14 · describes nf-autoannotate 0.2.1, branch main (208a12b), container autoannotate-0.2.1 · framework 1.0.0
 
 - **CellTypist training on a GPU** (`--celltypist_use_gpu`, default `true`): Train CellTypist's card carries the GPU
