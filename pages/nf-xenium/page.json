@@ -13,7 +13,7 @@
     }
   ],
   "describes": "nf-xenium 1.0.0, branch main (7b6859c)",
-  "public": false,
+  "public": true,
   "area": "Spatial segmentation",
   "kind": "Xenium spatial transcriptomics",
   "summary": "Resegment Xenium bundles with one or more methods, import them back with Xenium Ranger, then QC and downstream analyses.",
