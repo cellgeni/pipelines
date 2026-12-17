@@ -50,7 +50,7 @@ skill sees `site.json` and works in CellGenIT mode:
    - the modes or entry points;
    - real values from a run, if you have one;
    - the page's logo and colours, picked from rendered options.
-3. **The page,** in `pages/<pipeline>/`, with `"public": false`.
+3. **The page,** in `pages/<pipeline>/`, with `"public": true`: merging it publishes it.
 4. **The checks:** the whole site is built, and the new page and the homepage are checked on desktop and phone,
    in light and dark.
 5. **Where it sits on the homepage map,** if you know what comes before and after it.
@@ -73,9 +73,10 @@ changed. It works on a branch, adds a dated entry to the page's `CHANGELOG.md` a
   checking anything out. A pull request from a fork gets no preview: download the `site` artifact from its checks
   instead.
 - **Merging:** someone other than the author reviews and merges. The agent never merges.
-- **Publishing:** a guide is published once its `page.json` says `"public": true`, which is a separate, deliberate
-  change. On the next push to `main` it appears on <https://cellgeni.github.io/pipelines/> and gets a homepage
-  card.
+- **Publishing:** merging publishes. A new guide's pull request sets `"public": true` in its `page.json`, so the
+  reviewer sees it in the diff, and once it is merged the guide appears on <https://cellgeni.github.io/pipelines/>
+  with a homepage card. To merge a guide without publishing it yet, set `"public": false`; a later pull request
+  that sets it to `true` publishes it.
 
 ## Rules of the house
 

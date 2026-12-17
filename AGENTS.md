@@ -13,5 +13,6 @@ in CellGenIT mode (see CONTRIBUTING.md).
 - **Don't edit `pipeline-pages/`.** Framework or skill changes go to `cellgeni/pipeline-pages` as their own pull
   request.
 - **Work on a branch** (`guide/<pipeline>`), commit only `pages/<pipeline>/` (and `homepage/index.html` if the
-  map changes), never `dist/` or `_site/`. Ask before pushing; never merge; leave `"public": false` unless told.
+  map changes), never `dist/` or `_site/`. Ask before pushing; never merge. A new guide has
+  `"public": true`, so merging it publishes it; `false` only if the user wants it merged but not live yet.
 - **Clone a pipeline you're documenting outside this repo**, never inside it.

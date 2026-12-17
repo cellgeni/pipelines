@@ -67,7 +67,7 @@ Previews and safety:
 
 Previews work from the first pull request, before any guide is public.
 
-Each guide after that is published the same way: a pull request that sets `"public": true`.
+After that, each new guide's own pull request sets `"public": true`, so merging it publishes it.
 
 ## A new framework version
 
