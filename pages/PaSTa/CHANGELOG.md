@@ -10,9 +10,7 @@
   skips registration, and the two peak-counting workflows skip the decoding steps, their spots going straight to
   SpatialData (the dashed line).
 - **Code over docs:** the peak-counting workflows are shown with a warning: `conf/module.config` gives
-  `TO_SPATIALDATA` `--feature_col 'Name'`, which the peak table doesn't have. Where `conf/module.config` sets
-  resources under a module's name (`IMAGING_CELLPOSE`, `IMAGING_TILEDSPOTIFLOW`, `IMAGING_MICROALIGNER`) but the
-  subworkflow includes it under another, Find anything says so.
+  `TO_SPATIALDATA` `--feature_col 'Name'`, which the peak table doesn't have.
 - **Identity**, picked from rendered options: brick red (#a13d2d / dark #ef9a88) with the shared ochre gold, and a
   logo of three imaging cycles as frames, the same spot lit or dark in each: its code. Header: GitHub and WorkflowHub
   (PaSTa has no docs site or paper yet).
