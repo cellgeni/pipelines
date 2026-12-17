@@ -13,7 +13,7 @@
     }
   ],
   "describes": "PaSTa 0.2.0, branch main (aad0bdd)",
-  "public": false,
+  "public": true,
   "area": "Spatial imaging",
   "kind": "image-based spatial transcriptomics",
   "summary": "Microscopy cycles to decoded transcripts, segmented cells and a SpatialData dataset, with OMERO and Vitessce exports.",
