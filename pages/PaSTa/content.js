@@ -64,13 +64,13 @@ const LEGEND = {
 };
 
 /* ───────────── Chapters (§5) ─────────────
-   The default run, --workflow decoding_image_series, in map order. Resources are conf/module.config's; where its
-   withName names a module that a subworkflow includes under another name, Find anything says so. */
+   The default run, --workflow decoding_image_series, in map order. Resources are conf/module.config's. A withName
+   on a module's own name also reaches it where a subworkflow includes it under an alias (CELLPOSE, SPOTIFLOW). */
 const RES = {
-  ma: "10 CPUs · 50 GB × attempt · <code>imaging</code> queue, set as <code>withName: IMAGING_MICROALIGNER</code> (see Find anything)",
+  ma: "10 CPUs · 50 GB × attempt · <code>imaging</code> queue, set as <code>withName: IMAGING_MICROALIGNER</code>",
   def: "the default: 2 GB × attempt",
-  cp: "30 GB × attempt · 1 shared GPU, 8 GB · <code>gpu-normal</code> queue · at most 6 tiles at once, set as <code>withName: IMAGING_CELLPOSE</code> (see Find anything)",
-  sf: "20 GB × attempt · 1 shared GPU, 2 GB · <code>gpu-normal</code> queue, set as <code>withName: IMAGING_TILEDSPOTIFLOW</code> (see Find anything); merging peaks 20 GB × attempt",
+  cp: "30 GB × attempt · 1 shared GPU, 8 GB · <code>gpu-normal</code> queue · at most 6 tiles at once, set as <code>withName: IMAGING_CELLPOSE</code>",
+  sf: "20 GB × attempt · 1 shared GPU, 2 GB · <code>gpu-normal</code> queue, set as <code>withName: IMAGING_TILEDSPOTIFLOW</code>; merging peaks 20 GB × attempt",
   m20: "20 GB × attempt",
 };
 const CHAPTERS = [
@@ -412,7 +412,6 @@ const RUN_NOTE = "Inputs and lists (<code>images</code>, <code>codebook</code>, 
 const INDEX = [];
 {
 const add = (k, list) => list.forEach(e => INDEX.push({k, sets: [], uses: [], ...e}));
-const ALIAS = (cfg, alias) => `\`conf/module.config\` sets this as \`withName: ${cfg}\`, but the subworkflow includes the module as \`${alias}\`. Nextflow matches \`withName\` against the name a process is included under, so the block may not apply; to be sure, set it as \`withName: ${alias}\` in your run config.`;
 add("flag", [
   {lit: "--workflow", grp: "Nextflow", m: "Which of the four workflows runs. Required: any other value stops the run.",
    def: "null (required)", vals: "decoding_image_series · decoding_image_stack · peak_counting_image_series · peak_counting_image_stack", src: "main.nf, nextflow.config"},
@@ -479,10 +478,10 @@ add("file", [
 ]);
 
 add("process", [
-  {lit: "MICROALIGNER_FEATREG", m: "MicroAligner's feature-based registration; then `MICROALIGNER_OPTFLOWREG`.", also: "MICROALIGNER_OPTFLOWREG IMAGING_MICROALIGNER GENERATE_FEAT_REG_YAML", sets: ["reg"], res: RES.ma, src: "microaligner_registration", warn: ALIAS("IMAGING_MICROALIGNER", "MICROALIGNER_FEATREG")},
+  {lit: "MICROALIGNER_FEATREG", m: "MicroAligner's feature-based registration; then `MICROALIGNER_OPTFLOWREG`.", also: "MICROALIGNER_OPTFLOWREG IMAGING_MICROALIGNER GENERATE_FEAT_REG_YAML", sets: ["reg"], res: RES.ma, src: "microaligner_registration"},
   {lit: "VALIS_REGISTER", m: "VALIS registration; then `VALIS_WARP` and `VALIS_MERGE`.", also: "VALIS_WARP VALIS_MERGE", sets: ["reg"], res: RES.def, src: "valis_registration"},
-  {lit: "CELLPOSE", m: "Cellpose on one tile; `STARDIST`, `INSTANSEG` and `DEEPCELL` are the other methods; `MERGEOUTLINES` joins the tiles.", also: "IMAGING_CELLPOSE STARDIST INSTANSEG DEEPCELL MERGEOUTLINES GENERATE_TILE_COORDS", sets: ["seg"], res: RES.cp, src: "tiled_segmentation", warn: ALIAS("IMAGING_CELLPOSE", "CELLPOSE")},
-  {lit: "SPOTIFLOW", m: "Spotiflow on one tile and channel; `MERGEPEAKS` and `CONCATENATEWKTS` join them.", also: "IMAGING_TILEDSPOTIFLOW MERGEPEAKS CONCATENATEWKTS", sets: ["spots"], res: RES.sf, src: "tiled_spotiflow", warn: ALIAS("IMAGING_TILEDSPOTIFLOW", "SPOTIFLOW")},
+  {lit: "CELLPOSE", m: "Cellpose on one tile; `STARDIST`, `INSTANSEG` and `DEEPCELL` are the other methods; `MERGEOUTLINES` joins the tiles.", also: "IMAGING_CELLPOSE STARDIST INSTANSEG DEEPCELL MERGEOUTLINES GENERATE_TILE_COORDS", sets: ["seg"], res: RES.cp, src: "tiled_segmentation"},
+  {lit: "SPOTIFLOW", m: "Spotiflow on one tile and channel; `MERGEPEAKS` and `CONCATENATEWKTS` join them.", also: "IMAGING_TILEDSPOTIFLOW MERGEPEAKS CONCATENATEWKTS", sets: ["spots"], res: RES.sf, src: "tiled_spotiflow"},
   {lit: "EXTRACT_PEAK_PROFILE", m: "Reads each peak's profile from the registered stack.", sets: ["prof"], res: RES.m20, src: "workflows/main.nf"},
   {lit: "POSTCODE_DECODE", m: "PoSTcode: `POSTCODE_PREPROCESS` → `POSTCODE_DECODE` → `POSTCODE_POSTPROCESS`.", also: "POSTCODE_PREPROCESS POSTCODE_POSTPROCESS", sets: ["dec"], res: RES.m20 + " each", src: "postcode modules"},
   {lit: "TO_SPATIALDATA", m: "Assigns spots to cells and writes the SpatialData store.", sets: ["sd"], res: RES.m20, src: "modules/local/to_spatialdata.nf"},
