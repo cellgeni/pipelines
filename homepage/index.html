@@ -57,7 +57,6 @@ h1 { font: 500 56px/1.05 var(--serif); margin: 10px 0 14px; letter-spacing: -.01
 .fl-hd { flex: 1; min-width: 0; }
 .fl-hd h2 { font: 500 21px/1.2 var(--serif); margin: 0; }
 .fl-hd p { margin: 2px 0 0; font-size: 13.5px; color: var(--muted); }
-.draft { font: 600 11px var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line-2); border-radius: 999px; padding: 2px 8px; vertical-align: 3px; margin-left: 6px; }
 .fl-more { flex: none; font: 600 13px var(--sans); color: var(--accent); display: inline-flex; align-items: center; gap: 6px; }
 .fl-more::before { content: "Show the map"; }
 .flow[open] .fl-more::before { content: "Hide"; }
@@ -190,7 +189,7 @@ footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line);
   <details class="flow" id="flow">
     <summary>
       <span class="fl-ic" aria-hidden="true"><svg viewBox="0 0 32 32" id="flowIcon"></svg></span>
-      <span class="fl-hd"><h2>How the pipelines fit together<span class="draft">Draft</span></h2>
+      <span class="fl-hd"><h2>How the pipelines fit together</h2>
         <p>Where each one starts, from your data, and what comes before it.</p></span>
       <span class="fl-more"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5 L7 9 L11 5"/></svg></span>
     </summary>
@@ -209,7 +208,6 @@ footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line);
 
   <footer>
     <span>CellGenIT pipelines · Cellular Genomics Informatics, Wellcome Sanger Institute</span>
-    <span>Draft homepage · links to be finalised</span>
   </footer>
 </div>
 
@@ -235,7 +233,7 @@ const day = d => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ""); return m
     ps.map((p, i) => `<rect class="p ${p.cls}" x="19.5" y="${y0 + i * gap - 2.4}" width="10" height="4.8" rx="2.4"/>`).join("");
 })();
 
-/* ───────────── How they fit together (a draft) ─────────────
+/* ───────────── How they fit together ─────────────
    Inputs on the left, alignment (not one of these pipelines) in the middle, the pipelines on the right, each a
    link to its guide. The links say what each pipeline reads, from its own sample sheet and inputs. */
 const FLOW = {
